@@ -19,7 +19,7 @@ var longestCommonPrefix = function(strs) {
             // remove the last letter from the prefix
             prefix = prefix.substring(0, prefix.length - 1);
             
-            // if prefix is empty, there is no common prefix
+            // if prefix is empty there is no common prefix
             if (prefix === "") return "";
         }
     }
