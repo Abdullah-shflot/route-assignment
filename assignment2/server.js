@@ -126,7 +126,6 @@ const server = http.createServer((req, res) => {
         }
     }
 
-    // if route not found
     res.statusCode = 404;
     res.end(JSON.stringify({ message: "Route not found" }));
 });
