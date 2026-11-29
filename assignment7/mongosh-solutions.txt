@@ -1,0 +1,64 @@
+// Run these commands in order in a fresh assignment7_shell database.
+// This database is separate from the Express solution.
+db = db.getSiblingDB('assignment7_shell');
+
+// 1. Explicit collection with title validation.
+db.createCollection('books', {
+    validator: { $jsonSchema: {
+        bsonType: 'object', required: ['title'],
+        properties: { title: { bsonType: 'string', minLength: 1, pattern: '\\S' } }
+    } }
+});
+// 2. Implicit collection.
+db.authors.insertOne({ name: 'Author1', nationality: 'British' });
+// 3. Capped logs, 1 MB.
+db.createCollection('logs', { capped: true, size: 1024 * 1024 });
+// 4. Title index.
+db.books.createIndex({ title: 1 });
+// 5. One book.
+const firstBook = db.books.insertOne({
+    title: 'The Hobbit', author: 'J.R.R. Tolkien', year: NumberInt(1937), genres: ['Fantasy', 'Adventure']
+});
+// 6. Multiple books.
+db.books.insertMany([
+    { title: 'Future', author: 'George Orwell', year: NumberInt(2020), genres: ['Science Fiction'] },
+    { title: 'To Kill a Mockingbird', author: 'Harper Lee', year: NumberInt(1960), genres: ['Classic', 'Drama'] },
+    { title: 'Brave New World', author: 'Aldous Huxley', year: NumberInt(2006), genres: ['Dystopian', 'Science Fiction'] },
+    { title: 'The Road', author: 'Cormac McCarthy', year: NumberInt(2006), genres: ['Drama'] },
+    { title: 'The Kite Runner', author: 'Khaled Hosseini', year: NumberInt(2003), genres: ['Drama'] },
+    { title: 'The Alchemist', author: 'Paulo Coelho', year: NumberInt(1988), genres: ['Adventure', 'Philosophy'] }
+]);
+// 7. Add a log.
+db.logs.insertOne({ book_id: firstBook.insertedId, action: 'borrowed' });
+// 8. Update Future.
+db.books.updateOne({ title: 'Future' }, { $set: { year: NumberInt(2022) } });
+// 9. Find a title.
+db.books.findOne({ title: 'Brave New World' });
+// 10. Year range.
+db.books.find({ year: { $gte: 1990, $lte: 2010 } });
+// 11. Science Fiction.
+db.books.find({ genres: 'Science Fiction' });
+// 12. Sort, skip and limit.
+db.books.find().sort({ year: -1, _id: 1 }).skip(2).limit(3);
+// 13. Integer year.
+db.books.find({ year: { $type: 'int' } });
+// 14. Exclude genres.
+db.books.find({ genres: { $nin: ['Horror', 'Science Fiction'] } });
+// 15. Delete before 2000.
+db.books.deleteMany({ year: { $lt: 2000 } });
+// Add logs for the remaining books to see the join result below.
+db.logs.insertOne({ book_id: db.books.findOne({ title: 'The Road' })._id, action: 'borrowed' });
+// 16. Match and sort.
+db.books.aggregate([{ $match: { year: { $gt: 2000 } } }, { $sort: { year: -1 } }]);
+// 17. Project selected fields.
+db.books.aggregate([
+    { $match: { year: { $gt: 2000 } } }, { $project: { _id: 0, title: 1, author: 1, year: 1 } }
+]);
+// 18. Unwind genres.
+db.books.aggregate([{ $unwind: '$genres' }, { $project: { _id: 0, title: 1, genres: 1 } }]);
+// 19. Join logs with books.
+db.logs.aggregate([
+    { $lookup: { from: 'books', localField: 'book_id', foreignField: '_id', as: 'book_details' } },
+    { $unwind: '$book_details' },
+    { $project: { _id: 0, action: 1, 'book_details.title': 1, 'book_details.author': 1, 'book_details.year': 1 } }
+]);

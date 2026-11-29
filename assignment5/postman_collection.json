@@ -1,0 +1,394 @@
+{
+  "info": {
+    "name": "Assignment 5",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Start the server, then run the requests in order on an empty assignment database. The collection saves IDs automatically."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3005"
+    },
+    {
+      "key": "userId",
+      "value": "1"
+    },
+    {
+      "key": "postId",
+      "value": "1"
+    },
+    {
+      "key": "commentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "A1 - Signup",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/signup",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ali\",\n  \"email\": \"ali@example.com\",\n  \"password\": \"pass1234\",\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A3 - Find User By Email",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/users/by-email?email=ali@example.com"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });",
+              "pm.collectionVariables.set('userId', pm.response.json().user.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A2 - Create Or Update User",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/{{userId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ali Updated\",\n  \"email\": \"ali@example.com\",\n  \"password\": \"pass1234\",\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A4 - Find User By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/user/{{userId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B1 - Create Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"First Post\",\n  \"content\": \"This is my first post.\",\n  \"userId\": \"{{userId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B3 - Posts With Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/posts/details"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });",
+              "pm.collectionVariables.set('postId', pm.response.json().at(-1).id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C1 - Create Comments",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/comments",
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"content\": \"This is the first comment.\",\n    \"postId\": \"{{postId}}\",\n    \"userId\": \"{{userId}}\"\n  },\n  {\n    \"content\": \"Thanks for the post.\",\n    \"postId\": \"{{postId}}\",\n    \"userId\": \"{{userId}}\"\n  },\n  {\n    \"content\": \"Another comment.\",\n    \"postId\": \"{{postId}}\",\n    \"userId\": \"{{userId}}\"\n  }\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C4 - Search Comments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/comments/search?word=the"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });",
+              "pm.collectionVariables.set('commentId', pm.response.json().comments[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C2 - Update Own Comment",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/comments/{{commentId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"content\": \"Updated comment\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C3 - Find Or Create Comment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/comments/find-or-create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"postId\": \"{{postId}}\",\n  \"userId\": \"{{userId}}\",\n  \"content\": \"A sample comment\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C5 - Newest Three Comments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/comments/newest/{{postId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C6 - Comment With User And Post",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/comments/details/{{commentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B4 - Post Comment Count",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/posts/comment-count"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B2 - Delete Own Post",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts/{{postId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"{{userId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
