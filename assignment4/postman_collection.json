@@ -1,0 +1,571 @@
+{
+  "info": {
+    "name": "Assignment 4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Start the server, then run the requests in order on an empty assignment database. The collection saves IDs automatically."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3004"
+    },
+    {
+      "key": "supplierId",
+      "value": "1"
+    },
+    {
+      "key": "productId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "3 - Add Supplier",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/suppliers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"TestSupplier\",\n  \"phone\": \"01000000000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Get Suppliers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/suppliers"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });",
+              "pm.collectionVariables.set('supplierId', pm.response.json().at(-1).SupplierID);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Update Supplier",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/suppliers/{{supplierId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"TestSupplier Updated\",\n  \"phone\": \"01011111111\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Add Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Juice\",\n  \"price\": 12,\n  \"stock\": 20,\n  \"supplierId\": \"{{supplierId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Get Products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });",
+              "pm.collectionVariables.set('productId', pm.response.json().at(-1).ProductID);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Get Product By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/products/{{productId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Orange Juice\",\n  \"price\": 14,\n  \"stock\": 25,\n  \"supplierId\": \"{{supplierId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Delete Product",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Delete Supplier",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/suppliers/{{supplierId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Add Category",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/db/products/category"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Remove Category",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/db/products/category"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Change Contact Number Type",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{baseUrl}}/db/suppliers/contact-number"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Require Product Name",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{baseUrl}}/db/products/name-required"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 - Insert FreshFoods Data",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/insert-data"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Get Seed Products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });",
+              "pm.collectionVariables.set('productId', pm.response.json().find(p => p.ProductName === 'Milk').ProductID);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Record Sale",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/sales",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 1,\n  \"date\": \"2025-05-21\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Get All Sales",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/sales"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Get Product Sales",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/sales/product/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 - Update Bread Price",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{baseUrl}}/update-bread"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 - Delete Eggs",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/delete-eggs"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9 - Total Sold For Each Product",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/reports/total-sold"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Highest Stock",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/reports/highest-stock"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 - Suppliers Starting With F",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/reports/suppliers-f"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 - Products Never Sold",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/reports/never-sold"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 - Sales With Product Names",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/reports/sales-join"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+const router = require('express').Router();
+const controller = require('../controllers/book.controller');
+router.post('/', controller.addBook);
+router.post('/batch', controller.addBooks);
+router.patch('/Future', controller.updateFuture);
+router.get('/title', controller.byTitle);
+router.get('/year', controller.byYear);
+router.get('/genre', controller.byGenre);
+router.get('/skip-limit', controller.skipLimit);
+router.get('/year-integer', controller.integerYears);
+router.get('/exclude-genres', controller.excludeGenres);
+router.delete('/before-year', controller.deleteBeforeYear);
+router.get('/aggregate1', controller.aggregate1);
+router.get('/aggregate2', controller.aggregate2);
+router.get('/aggregate3', controller.aggregate3);
+router.get('/aggregate4', controller.aggregate4);
+module.exports = router;

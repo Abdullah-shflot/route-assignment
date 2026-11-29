@@ -1,0 +1,427 @@
+{
+  "info": {
+    "name": "Assignment 8",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Start the server, then run the requests in order on an empty assignment database. The collection saves IDs automatically."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3008"
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "noteId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "A1 - Signup",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/signup",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ali\",\n  \"email\": \"ali@example.com\",\n  \"password\": \"pass1234\",\n  \"phone\": \"01001234567\",\n  \"age\": 22\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });",
+              "pm.collectionVariables.set('userId', pm.response.json().userId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A2 - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ali@example.com\",\n  \"password\": \"pass1234\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A3 - Update User",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/{{userId}}?userId={{userId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ali Updated\",\n  \"age\": 23\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A5 - Get User",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/users?userId={{userId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B1 - Create Note",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/notes?userId={{userId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"First Note\",\n  \"content\": \"Workout Plan\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });",
+              "pm.collectionVariables.set('noteId', pm.response.json().note._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B2 - Update Own Note",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/notes/{{noteId}}?userId={{userId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Note\",\n  \"content\": \"Workout Plan\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B3 - Replace Own Note",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/notes/replace/{{noteId}}?userId={{userId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Code Review Notes\",\n  \"content\": \"Workout Plan\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B4 - Update All Note Titles",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/notes/all?userId={{userId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Code Review Notes\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B7 - Paginate And Sort Notes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/notes/paginate-sort?userId={{userId}}&page=1&limit=3"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B8 - Get Own Note By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/notes/{{noteId}}?userId={{userId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B9 - Find Note By Content",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/notes/note-by-content?userId={{userId}}&content=Workout%20Plan"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B10 - Notes With User Email",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/notes/note-with-user?userId={{userId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B11 - Aggregate And Search Title",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/notes/aggregate?userId={{userId}}&title=Code%20Review%20Notes"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B6 - Delete Own Note",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/notes/{{noteId}}?userId={{userId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "B12 - Delete All Own Notes",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/notes?userId={{userId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A4 - Delete User",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/users?userId={{userId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.below(400); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
